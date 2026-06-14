@@ -1,0 +1,63 @@
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.skill-card {
+    background: var(--surface);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 12px 26px rgba(23, 32, 51, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(31, 111, 235, 0.32);
+    box-shadow: var(--shadow);
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.skill-icon {
+    font-size: 1.35rem;
+    color: var(--primary);
+}
+
+.skill-header h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    flex-grow: 1;
+    margin: 0;
+    color: var(--text);
+}
+
+.skill-header span {
+    font-weight: 800;
+    color: var(--success);
+}
+
+.skill-bar {
+    height: 8px;
+    width: 100%;
+    background: #e5ebf3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    border-radius: 8px;
+    transition: width 1s ease-in-out;
+}
