@@ -93,7 +93,7 @@ body .availability {
 }
 
 body .certifications > div {
-  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 
 body .certifications a {
@@ -174,7 +174,7 @@ body .visual .portrait {
 
 /* Fixed desktop navigation and a stable four-column experience layout. */
 body .hero {
-  padding-top: 98px;
+  padding-top: 50px;
 }
 
 body .nav {
@@ -604,7 +604,7 @@ a {
 }
 
 .section {
-  padding: 120px max(24px, calc((100vw - 1180px) / 2));
+  padding: 100px max(24px, calc((100vw - 1180px) / 2));
   scroll-margin-top: 70px;
 }
 
