@@ -1,12 +1,44 @@
-# React + Vite
+# Sudhanshu Kumar Mehta — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive personal portfolio for a Junior Software Engineer focused on Java, Spring Boot, React, Next.js, Node.js, and database-driven applications.
 
-Currently, two official plugins are available:
+## Design
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The project uses a recruiter-first layout:
 
-## Expanding the ESLint configuration
+- Clear developer positioning and contact action
+- Experience, skills, projects, and education in one scrollable page
+- Responsive navigation for desktop and mobile
+- Accessible navigation states and direct contact links
+- Resume-driven experience, projects, education, and credentials
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Content updates
+
+All portfolio content is stored in:
+
+`src/data/portfolioData.js`
+
+Update this file to change your profile details, project entries, experience, education, skills, and social links.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```
+
+The compiled site is created in `dist/`.
+
+## Resume download
+
+The Resume action downloads `public/Sudhanshu_Mehta_Resume.pdf`.
+
+## Assets
+
+The hero uses `public/myphoto.jpg` and `public/hero-sculpture.png`. Project cards use the restored screenshots in `public/`.

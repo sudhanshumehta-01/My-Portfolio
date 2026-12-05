@@ -1,86 +1,51 @@
 import { useEffect, useState } from "react";
-import './Navbar.css';
+import { navigation, profile } from "../data/portfolioData";
 
-const sections = [
-    { id: "home", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "education", label: "Education" },
-    { id: "workExperience", label: "Experience" },
-    { id: "skills", label: "Skills" },
-    { id: "projects", label: "Projects" },
-    { id: "contact", label: "Contact" },
-];
+export default function Navbar({ menuOpen, setMenuOpen, goTo }) {
+  const [active, setActive] = useState("home");
 
-export default function Navbar() {
-    const [activeSection, setActiveSection] = useState("home");
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const onScroll = () =>
+      setActive(
+        navigation.reduce((found, item) => {
+          const section = document.getElementById(item.id);
+          return section && section.getBoundingClientRect().top < 140
+            ? item.id
+            : found;
+        }, "home"),
+      );
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const scrollToSection = (id) => {
-        if (id === "home") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-            const element = document.getElementById(id);
-            if (element) {
-                const offset = -70;
-                const bodyRect = document.body.getBoundingClientRect().top;
-                const elementRect = element.getBoundingClientRect().top;
-                const elementPosition = elementRect - bodyRect;
-                window.scrollTo({ top: elementPosition + offset, behavior: "smooth" });
-            }
-        }
-        setMenuOpen(false);
-    };
-
-    useEffect(() => {
-        const handleScroll = () => {
-            let current = "home";
-            sections.forEach(({ id }) => {
-                const section = document.getElementById(id);
-                if (section && window.scrollY >= section.offsetTop - 90) {
-                    current = id;
-                }
-            });
-            setActiveSection(current);
-            setIsScrolled(window.scrollY > 50);
-        };
-
-        handleScroll();
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    return (
-        <nav className={`navbar ${isScrolled ? "scrolled" : ""}`}>
-            <div className="container">
-                <button className="logo" onClick={() => scrollToSection("home")}>
-                    Sudhanshu Mehta
-                </button>
-
-                <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
-                    {sections.map((section) => (
-                        <li key={section.id}>
-                            <button
-                                className={activeSection === section.id ? "active" : ""}
-                                onClick={() => scrollToSection(section.id)}
-                            >
-                                {section.label}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-
-                <button
-                    className={`burger ${menuOpen ? "toggle" : ""}`}
-                    onClick={() => setMenuOpen(!menuOpen)}
-                    aria-label="Toggle navigation"
-                    aria-expanded={menuOpen}
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </nav>
-    );
+  return (
+    <nav className="nav" aria-label="Main navigation">
+      <button className="logo" onClick={() => goTo("home")}>
+        Sudhanshu<span>Mehta.</span>
+      </button>
+      <button
+        className="menu-button"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-expanded={menuOpen}
+        aria-label="Toggle navigation"
+      >
+        <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`} />
+      </button>
+      <div className={`links ${menuOpen ? "open" : ""}`}>
+        {navigation.map((item) => (
+          <button
+            className={active === item.id ? "active" : ""}
+            onClick={() => goTo(item.id)}
+            key={item.id}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <a className="resume" href={profile.resumeUrl}>
+        Resume <i className="fa-solid fa-arrow-up-right-from-square" />
+      </a>
+    </nav>
+  );
 }
